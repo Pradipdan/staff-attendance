@@ -1,0 +1,47 @@
+{
+  "menu": [
+    {
+      "url": "dashboard",
+      "name": "Dashboard",
+      "icon": "menu-icon tf-icons ti ti-smart-home",
+      "slug": "dashboard"
+    },
+    {
+      "menuHeader": "User Management"
+    },
+    {
+      "url": "users",
+      "name": "Users",
+      "icon": "menu-icon tf-icons ti ti-users",
+      "slug": "users",
+      "permission": "user-list"
+    },
+    {
+      "url": "roles",
+      "name": "Roles",
+      "icon": "menu-icon tf-icons ti ti-shield",
+      "slug": "roles",
+      "permission": "role-list"
+    },
+    {
+      "menuHeader": "Branch Management"
+    },
+    {
+      "url": "branches",
+      "name": "Branches",
+      "icon": "menu-icon tf-icons ti ti-building",
+      "slug": "branches",
+      "permission": "branch-list"
+    },
+    {
+      "menuHeader": "Staff Management"
+    },
+    {
+      "url": "staff-attendance",
+      "name": "Staff Attendance",
+      "icon": "menu-icon tf-icons ti ti-clock-check",
+      "slug": "staff-attendance",
+      "permission": "staff-attendance-list"
+    }
+  ]
+}
