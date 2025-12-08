@@ -25,6 +25,23 @@ use App\Http\Controllers\Admin\StaffAttendanceController;
 |
 */
 
+// Debug Route - Check environment and permissions
+Route::get('/debug-check', function () {
+  $output = [
+    'authenticated' => auth()->check(),
+    'user' => auth()->check() ? auth()->user()->email : 'Not authenticated',
+    'permissions' => auth()->check() ? auth()->user()->getAllPermissions()->pluck('name') : [],
+    'roles' => auth()->check() ? auth()->user()->getRoleNames() : [],
+    'has_staff_permission' => auth()->check() ? auth()->user()->can('staff-attendance-list') : false,
+    'app_env' => config('app.env'),
+    'app_debug' => config('app.debug'),
+    'session_driver' => config('session.driver'),
+    'permission_count' => \Spatie\Permission\Models\Permission::count(),
+    'staff_permissions' => \Spatie\Permission\Models\Permission::where('name', 'like', 'staff-attendance%')->pluck('name'),
+  ];
+  return response()->json($output, 200, [], JSON_PRETTY_PRINT);
+});
+
 // Authentication Routes
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.post');
