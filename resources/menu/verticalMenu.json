@@ -37,10 +37,11 @@
       "menuHeader": "Staff Management"
     },
     {
-      "url": "staff-attendance",
+      "url": "attendance",
       "name": "Staff Attendance",
       "icon": "menu-icon tf-icons ti ti-clock-check",
-      "slug": "staff-attendance"
+      "slug": "staff-attendance",
+      "permission": "staff-attendance-list"
     }
   ]
 }

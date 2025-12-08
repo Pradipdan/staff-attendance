@@ -65,7 +65,16 @@ Route::middleware(['auth'])->group(function () {
   Route::resource('branches', BranchManagementController::class);
 
   // Staff Attendance Routes (All users can add, Admin/Super Admin/Manager can edit/delete)
-  Route::resource('staff-attendance', StaffAttendanceController::class);
+  // Using custom route name to avoid Apache mod_security blocking
+  Route::resource('attendance', StaffAttendanceController::class)->names([
+    'index' => 'staff-attendance.index',
+    'create' => 'staff-attendance.create',
+    'store' => 'staff-attendance.store',
+    'show' => 'staff-attendance.show',
+    'edit' => 'staff-attendance.edit',
+    'update' => 'staff-attendance.update',
+    'destroy' => 'staff-attendance.destroy',
+  ]);
 });
 
 // Main Page Route
