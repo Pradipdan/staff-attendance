@@ -109,14 +109,14 @@
 
 @section('content')
     <div class="card">
-        <div class="card-header d-flex justify-content-between align-items-center">
+        {{-- <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Branches List</h5>
             @can('branch-create')
                 <a href="{{ route('branches.create') }}" class="btn btn-primary">
                     <i class="ti ti-plus me-1"></i> Add New Branch
                 </a>
             @endcan
-        </div>
+        </div> --}}
         <div class="card-datatable table-responsive">
             <table id="branchesTable" class="datatables-branches table border-top">
                 <thead>
