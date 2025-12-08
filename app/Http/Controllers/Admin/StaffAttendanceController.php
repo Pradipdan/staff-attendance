@@ -16,6 +16,11 @@ class StaffAttendanceController extends Controller
    */
   public function index(Request $request)
   {
+    // Check if user is authenticated
+    if (!auth()->check()) {
+      return redirect()->route('login');
+    }
+
     // Check if user has permission
     if (!auth()->user()->can('staff-attendance-list')) {
       abort(403, 'Unauthorized action.');
