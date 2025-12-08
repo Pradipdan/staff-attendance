@@ -16,6 +16,7 @@ class StaffAttendanceController extends Controller
    */
   public function index(Request $request)
   {
+    dd(123);
     // Check if user has permission
     if (!auth()->user()->can('staff-attendance-list')) {
       abort(403, 'Unauthorized action.');
